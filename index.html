@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101721">
+  <meta name="description" content="Raqam chizing va haqiqiy neyron tarmoq natijasini brauzeringizda ko‘ring.">
+  <title>Handwritten Digit Recognition · Digit Lab</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/tf.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="Digit Lab bosh sahifa"><span class="brand-icon">d<span>·</span></span>digit<span class="brand-light">lab</span></a><span class="topbar-note">CHIZING. TEKSHIRING. KASHF ETING.</span><button class="text-button" id="about-button">Qanday ishlaydi? <span aria-hidden="true">ⓘ</span></button></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow"><span></span> BRAUZERDAGI KICHIK AI TAJRIBASI</p><h1>Bir chiziqdan<br><em>raqamgacha.</em></h1><p class="subtitle">Handwritten Digit Recognition</p><p class="intro-copy">0 dan 9 gacha raqam chizing. Qolganini neyron tarmoqqa qo‘yib bering.</p></div><div class="intro-aside"><span class="orbit" aria-hidden="true">✳</span><p>Qo‘l yozuvingiz.<br>Modelning nigohida.</p><span class="private-label">Hisoblash shu brauzerda bajariladi</span></div></section>
+    <div class="workspace">
+      <section class="panel draw-panel" aria-labelledby="draw-title">
+        <div class="panel-heading"><div><span class="section-label">SIZNING NAVBATINGIZ</span><h2 id="draw-title">Raqam chizing</h2></div><span class="chip">0 — 9</span></div>
+        <div class="canvas-wrap"><canvas id="drawing" width="480" height="480" tabindex="0" aria-label="Raqam chizish maydoni. Sichqoncha, touchpad yoki sensor bilan chizing."></canvas><div class="canvas-hint" id="canvas-hint"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true"><path d="m13 33 3-10L33 6l9 9-17 17-12 1Z M27 12l9 9 M13 33l-2 5 5-2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><strong>Shu yerga chizing</strong><span>Mouse · touchpad · touchscreen</span></div><div class="canvas-corner" aria-hidden="true">DRAW SPACE</div></div>
+        <div class="drawing-tools"><label class="brush-control" for="brush-size"><span>Qalam</span><input id="brush-size" type="range" min="16" max="40" value="26"><output id="brush-value" for="brush-size">26 px</output></label><div class="tool-buttons"><button id="undo" class="icon-button" title="Ortga (Ctrl+Z)" aria-label="Oxirgi chiziqni bekor qilish" disabled>↶</button><button id="redo" class="icon-button" title="Qaytarish (Ctrl+Shift+Z)" aria-label="Bekor qilingan chiziqni qaytarish" disabled>↷</button></div></div>
+        <div class="action-row"><button class="button secondary" id="clear">Tozalash <kbd>C</kbd></button><button class="button primary" id="recognize" disabled><span class="recognize-icon" aria-hidden="true">✳</span><span id="recognize-label">Raqamni aniqlash</span><kbd>↵</kbd></button></div>
+        <div class="live-row"><label class="switch-label"><input type="checkbox" id="live-mode" role="switch"><span class="switch" aria-hidden="true"></span>Avtomatik aniqlash</label><span>Chizish tugashi bilan</span></div>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-heading"><div><span class="section-label">NEYRON TARMOQ JAVOBI</span><h2 id="result-title">Model nimani ko‘rdi?</h2></div><span class="status-pill" id="model-status" data-state="loading"><i></i><span>Yuklanmoqda</span></span></div>
+        <div class="prediction-area" id="prediction-area" aria-live="polite" aria-atomic="true"><div class="prediction-number" id="prediction">?</div><div class="prediction-detail"><span class="section-label">ANIQLANGAN RAQAM</span><strong id="confidence">Hali natija yo‘q</strong><p id="prediction-note">Raqam chizing va aniqlash tugmasini bosing.</p><span class="time-tag" id="inference-time" hidden></span></div></div>
+        <div class="distribution-heading"><h3>Ehtimollar taqsimoti</h3><span>0–9 raqamlar</span></div><div class="probabilities" id="probabilities" aria-label="Har bir raqamning ehtimoli"></div>
+        <div class="model-message" id="model-message" role="status">Loading AI model…</div><button id="retry" class="text-button" hidden>Modelni qayta yuklash</button>
+      </section>
+    </div>
+    <section class="detail-grid">
+      <div class="panel input-panel"><div><span class="section-label">MODELGA KIRAYOTGAN TASVIR</span><h3>Kichik tasvir, katta ma’no.</h3><p>Chizma kesiladi, markazlanadi va 28 × 28 pikselga moslanadi. Model aynan shu tasvirni ko‘radi.</p></div><div class="preview-frame"><canvas id="preview" width="28" height="28" aria-label="Model uchun tayyorlangan 28 × 28 tasvir"></canvas><span>28 × 28</span></div></div>
+      <div class="panel history-panel"><div class="history-heading"><div><span class="section-label">SHU SESSIYADA</span><h3>Oxirgi urinishlar</h3></div><button id="clear-history" class="text-button" hidden>O‘chirish</button></div><div id="history" class="history"><p class="empty-history">Har bir tajriba shu yerda qoladi.<br>Qayta ko‘rish uchun natijani tanlang.</p></div></div>
+    </section>
+    <footer><span><b>digitlab</b> / MNIST tajriba maydoni</span><span>Haqiqiy model. Haqiqiy ehtimollar.</span></footer>
+  </main>
+  <dialog id="about-dialog"><button class="dialog-close icon-button" id="close-about" aria-label="Yopish">×</button><p class="eyebrow">CHIZMADAN NATIJAGACHA</p><h2>Model qanday taniydi?</h2><p>Qora maydonga bitta raqamni oq qalam bilan kattaroq chizing.</p><ol><li><strong>Tasvir tayyorlanadi.</strong> Chizma chegarasi topiladi, tomonlar nisbati saqlanadi va piksel og‘irlik markazi bo‘yicha joylashtiriladi.</li><li><strong>Model tahlil qiladi.</strong> Sizning o‘qitilgan CNN modelingiz 28 × 28 o‘lchamdagi tasvirdan 10 ta ehtimol chiqaradi.</li><li><strong>Natija ko‘rsatiladi.</strong> Eng katta ehtimolli raqam tanlanadi. Ishonch yuqori bo‘lsa ham model xato qilishi mumkin.</li></ol><p class="dialog-tip">Maslahat: bitta raqam chizing, chiziqlarni bir-biriga yaqin tuting. <kbd>Enter</kbd> — aniqlash, <kbd>C</kbd> — tozalash, <kbd>Ctrl+Z</kbd> — ortga.</p><p class="privacy-note">Chizmalaringiz serverga yuborilmaydi. Tarix faqat ochiq sahifa xotirasida saqlanadi.</p></dialog>
+  <noscript>Ilovani ishlatish uchun JavaScript’ni yoqing.</noscript>
+</body>
+</html>
